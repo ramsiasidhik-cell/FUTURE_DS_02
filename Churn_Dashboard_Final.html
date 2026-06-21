@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Churn & Retention Report</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f7;padding:2rem;}
+.db{max-width:1100px;margin:0 auto;}
+.top-bar{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1.25rem;}
+.top-bar h1{font-size:22px;font-weight:600;color:#1a1a2e;letter-spacing:-0.3px;}
+.top-bar p{font-size:12px;color:#888;margin-top:4px;}
+.big-rate{font-size:40px;font-weight:600;color:#e05c7a;text-align:right;}
+.big-rate-lbl{font-size:12px;color:#888;text-align:right;}
+.divider{height:3px;background:linear-gradient(to right,#f9a8c9,#a8d5f9,#a8f0d0,#f9e4a8);margin-bottom:1.5rem;border-radius:2px;}
+.row{display:grid;gap:12px;margin-bottom:12px;}
+.row-3{grid-template-columns:1fr 1fr 1fr;}
+.row-2{grid-template-columns:1.4fr 1fr;}
+.row-2b{grid-template-columns:1fr 1.4fr;}
+.card{background:#fff;border-radius:14px;padding:1.1rem 1.25rem;border:0.5px solid #f0f0f0;box-shadow:0 1px 4px rgba(0,0,0,0.04);}
+.card-sm{background:#fff;border-radius:14px;padding:1rem 1.1rem;border:0.5px solid #f0f0f0;box-shadow:0 1px 4px rgba(0,0,0,0.04);display:flex;flex-direction:column;justify-content:space-between;min-height:120px;}
+.c-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.c-title{font-size:13px;font-weight:600;color:#1a1a2e;}
+.c-badge{font-size:11px;padding:3px 10px;border-radius:10px;}
+.stat-num{font-size:28px;font-weight:600;margin:4px 0 2px;}
+.stat-lbl{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:0.5px;}
+.stat-sub{font-size:11px;margin-top:2px;}
+.bar-wrap{margin-top:10px;}
+.bar-track{background:#f5f5f5;border-radius:4px;height:8px;width:100%;overflow:hidden;}
+.bar-fill{height:8px;border-radius:4px;}
+.bar-lbl{display:flex;justify-content:space-between;font-size:10px;color:#bbb;margin-top:3px;}
+.leg{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;font-size:11px;color:#888;}
+.ls{display:flex;align-items:center;gap:4px;}
+.lsq{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+.insight-stack{display:flex;flex-direction:column;gap:8px;margin-bottom:1rem;}
+.ins-row{background:#1a1a2e;border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:flex-start;}
+.ins-pill{font-size:10px;font-weight:600;padding:3px 10px;border-radius:10px;white-space:nowrap;margin-top:2px;flex-shrink:0;}
+.ins-txt{font-size:12px;color:rgba(255,255,255,0.88);line-height:1.6;}
+.ft{text-align:center;font-size:11px;color:#bbb;padding-top:4px;}
+</style>
+</head>
+<body>
+<div class="db">
+
+<div class="top-bar">
+  <div>
+    <h1>Customer Churn & Retention Report</h1>
+    <p>Telco Customer Dataset &nbsp;·&nbsp; Future Interns Task 2 &nbsp;·&nbsp; 7,043 customers analysed</p>
+  </div>
+  <div>
+    <div class="big-rate">26.54%</div>
+    <div class="big-rate-lbl">overall churn rate</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="row row-3">
+  <div class="card-sm">
+    <div>
+      <p class="stat-lbl">Churned customers</p>
+      <p class="stat-num" style="color:#e05c7a;">1,869</p>
+      <p class="stat-sub" style="color:#e05c7a;">of 7,043 total</p>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar-track"><div class="bar-fill" style="width:26.54%;background:#F9A8C9;"></div></div>
+      <div class="bar-lbl"><span>0%</span><span>26.54%</span><span>100%</span></div>
+    </div>
+  </div>
+  <div class="card-sm">
+    <div>
+      <p class="stat-lbl">Retained customers</p>
+      <p class="stat-num" style="color:#34c48a;">5,174</p>
+      <p class="stat-sub" style="color:#34c48a;">73.46% retention rate</p>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar-track"><div class="bar-fill" style="width:73.46%;background:#a8f0d0;"></div></div>
+      <div class="bar-lbl"><span>0%</span><span>73.46%</span><span>100%</span></div>
+    </div>
+  </div>
+  <div class="card-sm">
+    <div>
+      <p class="stat-lbl">Avg tenure — churned vs retained</p>
+      <p class="stat-num" style="color:#5b8df9;">18 mo</p>
+      <p class="stat-sub" style="color:#888;">Retained avg: 37.65 months</p>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar-track"><div class="bar-fill" style="width:48%;background:#a8d5f9;"></div></div>
+      <div class="bar-lbl"><span>Churned</span><span>18 mo</span><span>37.65 mo</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="row row-2">
+  <div class="card">
+    <div class="c-top">
+      <p class="c-title">Churn rate by contract type</p>
+      <span class="c-badge" style="background:#fff0f4;color:#e05c7a;">Highest risk factor</span>
+    </div>
+    <div class="leg">
+      <span class="ls"><span class="lsq" style="background:#e05c7a;"></span>Month-to-month 42.71%</span>
+      <span class="ls"><span class="lsq" style="background:#f9c74f;"></span>One year 11.27%</span>
+      <span class="ls"><span class="lsq" style="background:#34c48a;"></span>Two year 2.83%</span>
+    </div>
+    <div style="position:relative;width:100%;height:200px;">
+      <canvas id="c1"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <div class="c-top">
+      <p class="c-title">Churn vs retained split</p>
+      <span class="c-badge" style="background:#f0fdf7;color:#059669;">Overview</span>
+    </div>
+    <div class="leg">
+      <span class="ls"><span class="lsq" style="background:#34c48a;"></span>Retained 73.46%</span>
+      <span class="ls"><span class="lsq" style="background:#e05c7a;"></span>Churned 26.54%</span>
+    </div>
+    <div style="position:relative;width:100%;height:200px;">
+      <canvas id="c2"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row row-2b">
+  <div class="card">
+    <div class="c-top">
+      <p class="c-title">Churn by tenure cohort</p>
+      <span class="c-badge" style="background:#fffbeb;color:#b45309;">When they leave</span>
+    </div>
+    <div class="leg">
+      <span class="ls"><span class="lsq" style="background:#e05c7a;"></span>Churned</span>
+      <span class="ls"><span class="lsq" style="background:#a8d5f9;"></span>Retained</span>
+    </div>
+    <div style="position:relative;width:100%;height:200px;">
+      <canvas id="c3"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <div class="c-top">
+      <p class="c-title">Avg charges — churned vs retained</p>
+      <span class="c-badge" style="background:#eff6ff;color:#1d4ed8;">Lifetime value</span>
+    </div>
+    <div class="leg">
+      <span class="ls"><span class="lsq" style="background:#e05c7a;"></span>Churned</span>
+      <span class="ls"><span class="lsq" style="background:#34c48a;"></span>Retained</span>
+    </div>
+    <div style="position:relative;width:100%;height:200px;">
+      <canvas id="c4"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="insight-stack">
+  <div class="ins-row">
+    <span class="ins-pill" style="background:#e05c7a;color:#fff;">High risk</span>
+    <p class="ins-txt">Month-to-month customers churn at 42.71% — 15x higher than two-year contract holders at 2.83%. Offer a 20% discount to move customers onto annual plans within their first 3 months.</p>
+  </div>
+  <div class="ins-row">
+    <span class="ins-pill" style="background:#e05c7a;color:#fff;">High risk</span>
+    <p class="ins-txt">47.68% of customers in their first 12 months churn — the most critical retention window. Recommend a structured onboarding program with check-ins at day 30, 60, and 90.</p>
+  </div>
+  <div class="ins-row">
+    <span class="ins-pill" style="background:#f9c74f;color:#7a5a00;">Medium</span>
+    <p class="ins-txt">Churned customers pay $74.44/month on average but only stay 17.98 months vs retained customers who stay 37.65 months — losing significant lifetime value. Focus retention efforts on year 1-2.</p>
+  </div>
+  <div class="ins-row">
+    <span class="ins-pill" style="background:#34c48a;color:#065f46;">Opportunity</span>
+    <p class="ins-txt">Customers who reach 49-72 months churn at only 9.51% and have much higher total charges ($2,555 avg). Launch a VIP loyalty tier at the 3-year mark to accelerate this milestone.</p>
+  </div>
+</div>
+
+<p class="ft">Telco Customer Churn Dataset · Kaggle · Future Interns Task 2 · Built with Excel & Data Analytics · 2026</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+new Chart(document.getElementById('c1'),{type:'bar',data:{labels:['Month-to-month','One year','Two year'],datasets:[{data:[42.71,11.27,2.83],backgroundColor:['#e05c7a','#f9c74f','#34c48a'],borderWidth:0,borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:v=>v.raw.toFixed(2)+'%'}}},scales:{x:{ticks:{color:'#888',font:{size:11}},grid:{display:false}},y:{ticks:{color:'#888',font:{size:11},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.04)'},max:50}}}});
+
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:['Retained','Churned'],datasets:[{data:[73.46,26.54],backgroundColor:['#34c48a','#e05c7a'],borderWidth:4,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{display:false},tooltip:{callbacks:{label:v=>v.label+': '+v.raw.toFixed(2)+'%'}}}}});
+
+new Chart(document.getElementById('c3'),{type:'bar',data:{labels:['0-12 mo','13-24 mo','25-48 mo','49-72 mo'],datasets:[{label:'Churned',data:[1037,294,325,213],backgroundColor:'#e05c7a',borderWidth:0,borderRadius:4},{label:'Retained',data:[1138,730,1269,2026],backgroundColor:'#a8d5f9',borderWidth:0,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{stacked:true,ticks:{color:'#888',font:{size:11}},grid:{display:false}},y:{stacked:true,ticks:{color:'#888',font:{size:11}},grid:{color:'rgba(0,0,0,0.04)'}}}}});
+
+new Chart(document.getElementById('c4'),{type:'bar',data:{labels:['Avg Monthly Charges','Avg Total Charges','Avg Tenure (mo)'],datasets:[{label:'Churned',data:[74.44,1531.80,17.98],backgroundColor:'#e05c7a',borderWidth:0,borderRadius:5},{label:'Retained',data:[61.31,2555.34,37.65],backgroundColor:'#34c48a',borderWidth:0,borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#888',font:{size:10}},grid:{display:false}},y:{ticks:{color:'#888',font:{size:11}},grid:{color:'rgba(0,0,0,0.04)'}}}}});
+</script>
+</body>
+</html>
